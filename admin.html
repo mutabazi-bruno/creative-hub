@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Creative Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      background: #f5f5f5;
+      padding: 0;
+      margin: 0;
+    }
+    .admin-page-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .admin-page-header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    .admin-page-header .actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .admin-page-container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    .admin-content-wrapper {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      min-height: 70vh;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Admin Page Header -->
+  <div class="admin-page-header">
+    <div>
+      <h1><i class="fas fa-shield-alt"></i> Admin Dashboard</h1>
+      <p style="margin: 0.5rem 0 0 0; opacity: 0.9; font-size: 0.9rem;">Monitor and manage Creative Hub</p>
+    </div>
+    <div class="actions">
+      <span id="adminUserName" style="margin-right: 1rem;">Welcome, Admin</span>
+      <button id="refreshDataBtn" class="btn-secondary">
+        <i class="fas fa-sync"></i> Refresh
+      </button>
+      <button id="backToSiteBtn" class="btn-secondary">
+        <i class="fas fa-home"></i> Back to Site
+      </button>
+      <button id="adminLogoutBtn" class="btn-secondary">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Content -->
+  <div class="admin-page-container">
+    <div class="admin-content-wrapper">
+      
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-admin-tab="overview">Overview</button>
+        <button class="admin-tab" data-admin-tab="content">Content</button>
+        <button class="admin-tab" data-admin-tab="users">Users</button>
+        <button class="admin-tab" data-admin-tab="activity">Activity</button>
+      </div>
+
+      <!-- Overview Section -->
+      <div class="admin-section" data-admin-section="overview">
+        <div class="admin-stats-grid" id="adminStatsGrid"></div>
+        <div class="admin-dual-panels">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Platform Health</h3>
+            </div>
+            <div id="adminStats"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Flagged Content</h3>
+              <select id="flaggedFilter">
+                <option value="all">All</option>
+                <option value="projects">Projects</option>
+                <option value="portfolio">Portfolio</option>
+              </select>
+            </div>
+            <div id="flaggedList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Section -->
+      <div class="admin-section" data-admin-section="content" hidden>
+        <div class="panel-header stacked">
+          <div>
+            <h3>Content Library</h3>
+            <p class="panel-subtitle">Audit live projects, shared resources, and portfolio uploads.</p>
+          </div>
+          <div class="admin-content-filters">
+            <input type="search" id="adminContentSearch" placeholder="Search by title or owner...">
+            <select id="adminContentFilter">
+              <option value="projects">Projects</option>
+              <option value="resources">Resources</option>
+              <option value="portfolio">Portfolio</option>
+            </select>
+          </div>
+        </div>
+        <div id="adminContentList" style="margin-top:1rem;"></div>
+      </div>
+
+      <!-- Users Section -->
+      <div class="admin-section" data-admin-section="users" hidden>
+        <div class="panel-header stacked">
+          <div>
+            <h3>User Management</h3>
+            <p class="panel-subtitle">View, moderate, and manage platform members.</p>
+          </div>
+          <div class="admin-user-filters">
+            <input type="search" id="adminUserSearch" placeholder="Search by name or email...">
+            <select id="adminUserFilter">
+              <option value="all">All Users</option>
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+              <option value="admins">Admins</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-table-wrapper">
+          <table class="admin-user-table" id="adminUserTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Country</th>
+                <th>Joined</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminUserTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Activity Section -->
+      <div class="admin-section" data-admin-section="activity" hidden>
+        <div class="panel-header">
+          <h3>Recent Activity</h3>
+          <p class="panel-subtitle">Live feed of platform actions and events.</p>
+        </div>
+        <div id="adminActivityFeed" style="margin-top:1rem;">
+          <p style="color: var(--text-light); text-align: center; padding: 2rem;">Activity feed coming soon...</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer"></div>
+
+  <script src="script.js"></script>
+  <script>
+    // Admin page specific initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Admin page loaded');
+      
+      // Check if user is logged in and is admin
+      checkAdminAccess();
+      
+      // Set admin name in header
+      const userName = localStorage.getItem('userName');
+      if (userName) {
+        document.getElementById('adminUserName').textContent = `Welcome, ${userName}`;
+      }
+      
+      // Load admin data
+      loadAdminData();
+      
+      // Setup tab switching
+      setupAdminTabs();
+      
+      // Setup filters
+      setupAdminFilters();
+      
+      // Setup event listeners
+      document.getElementById('refreshDataBtn').addEventListener('click', () => {
+        loadAdminData();
+      });
+      
+      document.getElementById('backToSiteBtn').addEventListener('click', () => {
+        // Don't logout, just go back
+        window.location.href = '/Creative-hub/index.html';
+      });
+      
+      document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+        try {
+          await fetch('/Creative-hub/php/logout.php');
+          localStorage.clear();
+          window.location.href = '/Creative-hub/index.html';
+        } catch (err) {
+          console.error('Logout error:', err);
+        }
+      });
+    });
+    
+    function setupAdminTabs() {
+      const tabs = document.querySelectorAll('.admin-tab');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const targetTab = tab.dataset.adminTab;
+          console.log('Tab clicked:', targetTab);
+          
+          // Update active tab
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          
+          // Show corresponding section
+          document.querySelectorAll('.admin-section').forEach(section => {
+            if (section.dataset.adminSection === targetTab) {
+              section.hidden = false;
+            } else {
+              section.hidden = true;
+            }
+          });
+        });
+      });
+    }
+    
+    function setupAdminFilters() {
+      // User search and filter
+      const userSearch = document.getElementById('adminUserSearch');
+      const userFilter = document.getElementById('adminUserFilter');
+      
+      if (userSearch) {
+        userSearch.addEventListener('input', e => {
+          if (typeof adminState !== 'undefined') {
+            adminState.userSearch = e.target.value.toLowerCase();
+            renderAdminUsers(adminState.users);
+          }
+        });
+      }
+      
+      if (userFilter) {
+        userFilter.addEventListener('change', e => {
+          if (typeof adminState !== 'undefined') {
+            adminState.userFilter = e.target.value;
+            renderAdminUsers(adminState.users);
+          }
+        });
+      }
+      
+      // Content search and filter
+      const contentSearch = document.getElementById('adminContentSearch');
+      const contentFilter = document.getElementById('adminContentFilter');
+      
+      if (contentSearch) {
+        contentSearch.addEventListener('input', e => {
+          if (typeof adminState !== 'undefined') {
+            adminState.contentSearch = e.target.value.toLowerCase();
+            renderAdminContent();
+          }
+        });
+      }
+      
+      if (contentFilter) {
+        contentFilter.addEventListener('change', e => {
+          if (typeof adminState !== 'undefined') {
+            adminState.contentFilter = e.target.value;
+            renderAdminContent();
+          }
+        });
+      }
+      
+      // Flagged filter
+      const flaggedFilter = document.getElementById('flaggedFilter');
+      if (flaggedFilter) {
+        flaggedFilter.addEventListener('change', e => {
+          if (typeof adminState !== 'undefined') {
+            adminState.flaggedFilter = e.target.value;
+            renderFlaggedContent();
+          }
+        });
+      }
+    }
+    
+    async function checkAdminAccess() {
+      try {
+        const res = await fetch('/Creative-hub/php/check_admin.php');
+        const json = await res.json();
+        
+        if (!json.success || !json.is_admin) {
+          toast(false, 'Access denied: Admin privileges required');
+          setTimeout(() => {
+            window.location.href = '/Creative-hub/index.html';
+          }, 1500);
+        }
+      } catch (err) {
+        console.error('Admin check failed:', err);
+        window.location.href = '/Creative-hub/index.html';
+      }
+    }
+  </script>
+</body>
+</html>

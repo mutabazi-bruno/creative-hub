@@ -1,0 +1,2 @@
+# This file ensures the resources directory is tracked by Git
+# Actual uploaded resource files are ignored via .gitignore

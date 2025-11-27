@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Hub - Africa's Creative Network</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="./assets/logo_one-removebg-.png" alt="Creative Hub" class="logo">
+        <span class="logo-text">Creative Hub</span>
+      </div>
+      <div class="nav-menu" id="nav-menu">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#portfolio" class="nav-link">Portfolio</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#learning" class="nav-link">Learning</a>
+        <a href="#community" class="nav-link">Community</a>
+        <a href="#messages" class="nav-link" id="messagesLink" style="display:none;">Messages<span id="msgBadge" class="badge">0</span></a>
+        <span id="myProfileWrapper" style="display:none;">
+          <a href="#" class="nav-link" id="myProfileBtn">My Profile</a>
+        </span>
+        <div class="nav-buttons" id="navButtons">
+          <div class="nav-notifications" id="notificationsWrapper" style="display:none;position:relative;margin-right:0.75rem;">
+            <button id="notificationsToggle" class="btn-icon" aria-label="Notifications" style="background:none;border:none;cursor:pointer;position:relative;color:var(--text-color);"><i class="fas fa-bell"></i><span id="notifBadge" class="badge" style="display:none;position:absolute;top:-5px;right:-5px;">0</span></button>
+            <div id="notificationsDropdown" class="dropdown" style="display:none;position:absolute;right:0;top:130%;background:#fff;border:1px solid #eee;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,0.08);width:260px;max-height:320px;overflow:auto;z-index:1000;">
+              <div style="padding:0.5rem 0.75rem;border-bottom:1px solid #f0f0f0;font-weight:600;font-size:0.9rem;">Notifications</div>
+              <div id="notificationsList" style="max-height:260px;overflow:auto;"></div>
+              <button id="notificationsMarkAll" style="width:100%;border:none;background:transparent;padding:0.5rem 0.75rem;font-size:0.8rem;color:var(--text-light);cursor:pointer;border-top:1px solid #f0f0f0;">Mark all as read</button>
+            </div>
+          </div>
+          <a href="#" class="btn-login" id="loginBtn">Login</a>
+          <a href="#" class="btn-signup" id="signupBtn">Sign Up</a>
+        </div>
+        <div id="userBar" style="display:none;">
+          <img id="userAvatar" src="https://ui-avatars.com/api/?name=User&background=007bff&color=fff" alt="avatar">
+          <span id="userNameNav">Welcome</span>
+          <button class="btn-login" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">Unleash African <span class="highlight">Creativity</span></h1>
+        <p class="hero-description">Connect, collaborate, and showcase your creative talent with Africa's largest creative community.</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn-primary" id="getStartedBtn">Get Started</a>
+          <a href="#" class="btn-secondary" id="explorePortfolioBtn">Explore Portfolio</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-number">10K+</span><span class="stat-label">Creatives</span></div>
+          <div class="stat"><span class="stat-number">500+</span><span class="stat-label">Projects</span></div>
+          <div class="stat"><span class="stat-number">50+</span><span class="stat-label">Countries</span></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-card">
+          <img src="./assets/font art.jpg" alt="African Creativity">
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+  </section>
+
+  <section id="about" class="about"><div class="container"><div class="section-header"><h2 class="section-title">About Creative Hub</h2><p class="section-subtitle">Empowering African creatives through technology and community</p></div><div class="about-content"><div class="about-text"><h3>Your Gateway to African Creative Excellence</h3><p>Creative Hub is Africa's premier digital platform dedicated to connecting, nurturing, and showcasing the continent's creative talent.</p><div class="about-features"><div class="feature-item"><i class="fas fa-palette"></i><span>Showcase Your Work</span></div><div class="feature-item"><i class="fas fa-users"></i><span>Build Networks</span></div><div class="feature-item"><i class="fas fa-graduation-cap"></i><span>Learn & Grow</span></div></div></div><div class="about-image"><img src="./assets/poeple.jpg" alt="About Creative Hub"></div></div></div></section>
+  <section id="features" class="features"><div class="container"><div class="section-header"><h2 class="section-title">Platform Features</h2><p class="section-subtitle">Everything you need to thrive as a creative professional</p></div><div class="features-grid"><div class="feature-card"><div class="feature-icon"><i class="fas fa-folder-open"></i></div><h3>Portfolio Showcase</h3><p>Create stunning portfolios to display your creative work.</p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-handshake"></i></div><h3>Collaboration Tools</h3><p>Work together on projects with team spaces and file sharing.</p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div><h3>Mentorship Program</h3><p>Connect with industry experts and access learning resources.</p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-shopping-cart"></i></div><h3>Creative Marketplace</h3><p>Buy and sell creative services, find freelance opportunities.</p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-network-wired"></i></div><h3>Networking Hub</h3><p>Discover and connect with other creatives across Africa.</p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-mobile-alt"></i></div><h3>Mobile Optimized</h3><p>Access all features on your mobile device.</p></div></div></div></section>
+  <section id="portfolio" class="portfolio-preview"><div class="container"><div class="section-header"><h2 class="section-title">Featured Creative Work</h2><p class="section-subtitle">Discover amazing talent from across Africa</p></div><div class="portfolio-grid" id="publicPortfolioGrid"></div><div class="text-center"><a href="#" class="btn-primary" id="viewAllPortfolioBtn">View All Portfolio</a></div></div></section>
+  <section id="projects" class="projects"><div class="container"><div class="section-header"><h2 class="section-title">Collaborative Projects</h2><p class="section-subtitle">Join creative projects and work with talented individuals</p></div><div class="projects-grid" id="projectsGrid"></div><div class="text-center"><a href="#" class="btn-primary" id="createProjectBtn">Create New Project</a></div></div></section>
+  <section id="learning" class="learning"><div class="container"><div class="section-header"><h2 class="section-title">Learning Resources</h2><p class="section-subtitle">Develop your skills with tutorials, courses, and mentorship</p></div><div class="learning-filters" style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;"><select id="resourceCategoryFilter"><option value="">All categories</option><option value="Tutorial">Tutorial</option><option value="Article">Article</option><option value="Video">Video</option><option value="Course">Course</option><option value="Template">Template</option></select><select id="resourceLevelFilter"><option value="">All levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></div><div class="learning-grid" id="learningGrid"></div><div class="text-center"><a href="#" class="btn-primary" id="browseResourcesBtn">Browse All Resources</a></div></div></section>
+  <section id="community" class="community"><div class="container"><div class="section-header"><h2 class="section-title">Join Our Creative Community</h2><p class="section-subtitle">Be part of Africa's largest creative network</p></div><div class="community-stats"><div class="stat-card"><i class="fas fa-users"></i><h3>10,000+</h3><p>Active Members</p></div><div class="stat-card"><i class="fas fa-project-diagram"></i><h3>500+</h3><p>Collaborative Projects</p></div><div class="stat-card"><i class="fas fa-globe-africa"></i><h3>50+</h3><p>African Countries</p></div><div class="stat-card"><i class="fas fa-trophy"></i><h3>100+</h3><p>Success Stories</p></div></div></div></section>
+  <section id="contact" class="contact"><div class="container"><div class="section-header"><h2 class="section-title">Get In Touch</h2><p class="section-subtitle">Ready to join our creative community?</p></div><div class="contact-content"><div class="contact-info"><div class="contact-item"><i class="fas fa-envelope"></i><div><h4>Email</h4><p>hello@creativehub.africa</p></div></div><div class="contact-item"><i class="fas fa-phone"></i><div><h4>Phone</h4><p>+250 123 456 789</p></div></div><div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><h4>Location</h4><p>Kigali, Rwanda</p></div></div></div><form class="contact-form" id="contactForm"><div class="form-group"><input type="text" name="name" placeholder="Your Name" required></div><div class="form-group"><input type="email" name="email" placeholder="Your Email" required></div><div class="form-group"><textarea name="message" placeholder="Your Message" rows="5" required></textarea></div><button type="submit" class="btn-primary">Send Message</button></form></div></div></section>
+  <footer class="footer"><div class="container"><div class="footer-content"><div class="footer-section"><div class="footer-logo"><img src="./assets/logo_one-removebg-.png" alt="Creative Hub"><span>Creative Hub</span></div><p>Empowering African creativity through technology and community.</p><div class="social-links"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div></div><div class="footer-section"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#features">Features</a></li><li><a href="#portfolio">Portfolio</a></li></ul></div><div class="footer-section"><h4>Community</h4><ul><li><a href="#">Forums</a></li><li><a href="#">Events</a></li><li><a href="#">Mentorship</a></li><li><a href="#">Resources</a></li></ul></div><div class="footer-section"><h4>Support</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2025 Creative Hub. All rights reserved. | Designed for African Creativity</p></div></div></footer>
+
+  <!-- ================= Floating Admin Access Button ================= -->
+  <button id="floatingAdminBtn" class="floating-admin-btn" title="Admin Access">
+    <i class="fas fa-user-shield"></i>
+  </button>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="modal">
+    <div class="modal-content" style="max-width: 450px;">
+      <span class="close" data-modal="adminLoginModal">&times;</span>
+      <h2><i class="fas fa-shield-alt"></i> Admin Access</h2>
+      <p style="color: var(--text-light); margin-bottom: 1.5rem;">Enter admin credentials to access the dashboard</p>
+      <form id="adminLoginForm" class="auth-form">
+        <div class="form-group">
+          <input type="text" name="identifier" placeholder="Admin Email or Username" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <input type="password" name="password" placeholder="Admin Password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn-primary full-width">Access Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+      <div id="loginModal" class="modal"><div class="modal-content"><span class="close" data-modal="loginModal">&times;</span><h2>Login to Creative Hub</h2><form id="loginForm" class="auth-form"><div class="form-group"><input type="text" name="identifier" placeholder="Email or Username" autocomplete="username" required></div><div class="form-group"><input type="password" name="password" placeholder="Password" autocomplete="current-password" required></div><button type="submit" class="btn-primary full-width">Login</button><p class="switch-link">Don't have an account? <a href="#" data-switch="signup">Sign up</a></p><p class="switch-link"><a href="#" id="forgotPasswordLink">Forgot your password?</a></p></form></div></div>
+
+  <div id="signupModal" class="modal"><div class="modal-content"><span class="close" data-modal="signupModal">&times;</span><h2>Join Creative Hub</h2><form id="signupForm" class="auth-form"><div class="form-group"><input type="text" name="username" placeholder="Username (unique)" required></div><div class="form-group"><input type="text" name="name" placeholder="Full Name" required></div><div class="form-group"><input type="email" name="email" placeholder="Email" required></div><div class="form-group"><input type="text" name="phone" placeholder="Phone (optional)"></div><div class="form-group"><select name="country" required><option value="">Select Country</option><option>Rwanda</option><option>Kenya</option><option>Ghana</option><option>Nigeria</option><option>South Africa</option><option>Uganda</option><option>Tanzania</option><option>Other</option></select></div><div class="form-group"><input type="password" name="password" placeholder="Password (min 6)" required minlength="6"></div><button type="submit" class="btn-primary full-width">Create Account</button><p class="switch-link">Already have an account? <a href="#" data-switch="login">Login</a></p></form></div></div>
+
+  <div id="resetPasswordModal" class="modal"><div class="modal-content"><span class="close" data-modal="resetPasswordModal">&times;</span><h2>Reset Password</h2><form id="forgotPasswordForm" class="auth-form"><div class="form-group"><input type="email" name="email" placeholder="Your account email" required></div><button type="submit" class="btn-primary full-width">Generate reset token</button></form><form id="resetPasswordForm" class="auth-form" style="margin-top:1rem;"><div class="form-group"><input type="text" name="token" placeholder="Paste reset token" required></div><div class="form-group"><input type="password" name="password" placeholder="New password (min 6)" required minlength="6"></div><button type="submit" class="btn-primary full-width">Set new password</button></form></div></div>
+
+  <div id="profileModal" class="modal"><div class="modal-content"><span class="close" data-modal="profileModal">&times;</span><h2>My Profile</h2><div class="profile-head"><img id="profileAvatar" src="https://ui-avatars.com/api/?name=User&background=007bff&color=fff" alt="avatar" class="profile-avatar"><div class="profile-info"><h3 id="profileName">Loading...</h3><p id="profileCountry"></p><p id="profileCity"></p><p id="profileSkills"></p></div></div><form id="profileFormModal"><div class="edit-group"><label>Profile picture</label><input type="file" id="profilePicInput" name="picture" accept="image/*" class="hidden-file"><button type="button" class="btn-secondary" onclick="document.getElementById('profilePicInput').click()">Choose image</button><img id="profileUploadPreview" alt="preview"></div><div class="edit-group"><label>Bio</label><textarea id="profileBio" name="bio" placeholder="Tell us about yourself..."></textarea></div><div class="edit-group"><label>City</label><input id="profileCityInput" name="city" placeholder="Your city"></div><div class="edit-group"><label>Skills (comma-separated)</label><input id="profileSkillsInput" name="skills" placeholder="e.g. Photography, Illustrator, UI Design"></div><div class="edit-group" style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" id="profilePrivate" name="is_private" style="width:auto;"><label for="profilePrivate" style="margin:0;cursor:pointer;">Make my profile private (only visible to me)</label></div><button type="submit" class="btn-primary full-width">Save changes</button></form><div class="account-danger" style="margin-top:1.5rem;border-top:1px solid #eee;padding-top:1rem;"><h4 style="margin-bottom:0.5rem;">Account controls</h4><p style="font-size:0.9rem;color:var(--text-light);margin-bottom:0.75rem;">You can deactivate your account (hide your profile without losing data) or delete it permanently.</p><div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><button id="deactivateAccountBtn" class="btn-secondary" type="button">Deactivate account</button><button id="deleteAccountBtn" class="btn-danger" type="button">Delete account</button></div></div><h3 style="margin-top:2rem">My Portfolio</h3><div class="portfolio-controls"><input type="file" id="portfolioFilesModal" multiple accept="image/*,video/*" class="hidden-file"><button type="button" class="btn-secondary" onclick="document.getElementById('portfolioFilesModal').click()"><i class="fas fa-plus"></i> Add Items</button></div><div id="portfolioGridModal" class="portfolio-grid"></div></div></div>
+
+  <div id="projectModal" class="modal"><div class="modal-content"><span class="close" data-modal="projectModal">&times;</span><h2>Create New Project</h2><form id="projectForm" class="auth-form"><div class="form-group"><input type="text" name="title" placeholder="Project Title" required></div><div class="form-group"><textarea name="description" placeholder="Project Description" rows="4" required></textarea></div><div class="form-group"><label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;"><input type="checkbox" name="is_private" style="width:auto;margin:0;">Make this project private (only visible to team members)</label></div><div class="form-group"><select name="category" required><option value="">Select Category</option><option>Design</option><option>Animation</option><option>Film</option><option>Music</option><option>Writing</option><option>Photography</option><option>Other</option></select></div><div class="form-group"><input type="text" name="skills_needed" placeholder="Skills Needed (comma separated)"></div><div class="form-group"><input type="number" name="team_size" placeholder="Team Size" min="1" max="20"></div><button type="submit" class="btn-primary full-width">Create Project</button></form></div></div>
+  <div id="resourceModal" class="modal"><div class="modal-content"><span class="close" data-modal="resourceModal">&times;</span><h2>Share Learning Resource</h2><form id="resourceForm" class="auth-form"><div class="form-group"><input type="text" name="title" placeholder="Resource Title" required></div><div class="form-group"><textarea name="description" placeholder="Resource Description" rows="4" required></textarea></div><div class="form-group"><select name="category" required><option value="">Select Category</option><option>Tutorial</option><option>Article</option><option>Video</option><option>Course</option><option>Template</option></select></div><div class="form-group"><select name="skill_level" required><option value="">Skill Level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><div class="form-group"><label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;"><input type="checkbox" name="is_private" style="width:auto;margin:0;">Make this resource private (only visible to you)</label></div><div class="form-group"><input type="url" name="resource_url" placeholder="Resource URL (if online)"></div><div class="form-group"><label>Or upload file:</label><input type="file" name="resource_file"></div><button type="submit" class="btn-primary full-width">Share Resource</button></form></div></div>
+
+
+  <!-- User Search / Discovery -->
+
+  <div id="searchModal" class="modal"><div class="modal-content"><span class="close" data-modal="searchModal">&times;</span><h2>Discover Creatives</h2><div class="form-group"><input id="searchInput" placeholder="Search by name, skills, city..."></div><div class="form-group"><select id="filterCountry"><option value="">All Countries</option><option>Rwanda</option><option>Kenya</option><option>Ghana</option><option>Nigeria</option><option>South Africa</option><option>Uganda</option><option>Tanzania</option></select></div><button id="searchBtn" class="btn-primary full-width">Search</button><div id="searchResults" style="margin-top:1rem;"></div></div></div>
+
+  <!-- Direct Messages -->
+
+  <div id="messagesModal" class="modal"><div class="modal-content" style="max-width:700px;"><span class="close" data-modal="messagesModal">&times;</span><h2>Messages</h2><div style="display:flex;gap:1rem;height:60vh;"><div style="flex:1;border-right:1px solid #ddd;overflow:auto;"><h3>Conversations</h3><div id="conversationsList"></div></div><div style="flex:2;display:flex;flex-direction:column;"><div id="chatHeader" style="font-weight:600;margin-bottom:.5rem;"></div><div id="chatBox" style="flex:1;overflow:auto;border:1px solid #ddd;padding:.5rem;border-radius:8px;background:#fafafa;"></div><div style="display:flex;gap:.5rem;margin-top:.5rem;"><input id="messageInput" placeholder="Type message..." style="flex:1;"><button id="sendMsgBtn" class="btn-primary">Send</button></div></div></div></div>
+
+  <div id="projectDetailsModal" class="modal"><div class="modal-content" style="max-width:800px;"><span class="close" data-modal="projectDetailsModal">&times;</span><h2 id="projectDetailsTitle">Project</h2><p id="projectDetailsMeta" style="color:var(--text-light);margin-bottom:1rem;"></p><div style="display:flex;gap:1rem;height:55vh;"><div style="flex:1;border-right:1px solid #ddd;overflow:auto;"><h3 style="margin-bottom:0.5rem;">Team Chat</h3><div id="projectChatBox" style="height:100%;overflow:auto;border:1px solid #ddd;padding:.5rem;border-radius:8px;background:#fafafa;"></div><div style="display:flex;gap:.5rem;margin-top:.5rem;"><input id="projectMessageInput" placeholder="Type message for the team..." style="flex:1;"><button id="sendProjectMsgBtn" class="btn-primary">Send</button></div></div><div style="flex:1;overflow:auto;display:flex;flex-direction:column;gap:0.75rem;"><div><h3 style="margin-bottom:0.5rem;">Project Files</h3><div id="projectFilesBox" style="max-height:30vh;overflow:auto;font-size:0.9rem;color:var(--text-light);">No files yet.</div></div><div><h3 style="margin-bottom:0.5rem;">Upload File</h3><form id="projectFileForm"><input type="file" name="project_file" required><button type="submit" class="btn-primary" style="margin-top:0.5rem;">Upload</button></form></div><div><h3 style="margin-bottom:0.5rem;">Members</h3><div id="projectMembersBox" style="font-size:0.9rem;color:var(--text-light);">Members list coming soon.</div></div></div></div></div></div>
+
+  <!-- Admin Dashboard -->
+
+  <div id="adminModal" class="modal">
+    <div class="modal-content admin-modal">
+      <span class="close" data-modal="adminModal">&times;</span>
+      <div class="admin-header">
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p>Monitor platform health, moderate community submissions, and manage members from a single screen.</p>
+        </div>
+        <div class="admin-header-actions">
+          <button id="adminRefreshBtn" class="btn-secondary">Refresh Data</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-admin-tab="overview">Overview</button>
+        <button class="admin-tab" data-admin-tab="content">Content</button>
+        <button class="admin-tab" data-admin-tab="users">Users</button>
+        <button class="admin-tab" data-admin-tab="activity">Activity</button>
+      </div>
+
+      <div class="admin-section" data-admin-section="overview">
+        <div class="admin-stats-grid" id="adminStatsGrid"></div>
+        <div class="admin-dual-panels">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Platform Health</h3>
+              <button id="adminForceSyncBtn" class="btn-ghost">Force Sync</button>
+            </div>
+            <div id="adminStats"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Flagged Content</h3>
+              <select id="flaggedFilter">
+                <option value="all">All</option>
+                <option value="projects">Projects</option>
+                <option value="portfolio">Portfolio</option>
+              </select>
+            </div>
+            <div id="flaggedList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-section" data-admin-section="content" hidden>
+        <div class="panel-header stacked">
+          <div>
+            <h3>Content Library</h3>
+            <p class="panel-subtitle">Audit live projects, shared resources, and portfolio uploads.</p>
+          </div>
+          <div class="admin-content-filters">
+            <input type="search" id="adminContentSearch" placeholder="Search by title or owner...">
+            <select id="adminContentFilter">
+              <option value="projects">Projects</option>
+              <option value="resources">Resources</option>
+              <option value="portfolio">Portfolio</option>
+            </select>
+          </div>
+        </div>
+        <div id="adminContentList"></div>
+      </div>
+
+      <div class="admin-section" data-admin-section="users" hidden>
+        <div class="panel-header stacked">
+          <div>
+            <h3>Community Members</h3>
+            <p class="panel-subtitle">Suspend, restore or promote users instantly.</p>
+          </div>
+          <div class="admin-user-filters">
+            <input type="search" id="adminUserSearch" placeholder="Search by name or email...">
+            <select id="adminUserFilter">
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+              <option value="admins">Admins</option>
+            </select>
+          </div>
+        </div>
+        <div id="adminUsers"></div>
+      </div>
+
+      <div class="admin-section" data-admin-section="activity" hidden>
+        <div class="panel-header">
+          <h3>Live Activity</h3>
+          <p class="panel-subtitle">Latest uploads, sign-ups, and moderation events.</p>
+        </div>
+        <div id="adminActivity"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resource Rating -->
+   
+  <div id="ratingModal" class="modal"><div class="modal-content"><span class="close" data-modal="ratingModal">&times;</span><h3>Rate Resource</h3><div class="form-group"><label>Rating (1-5)</label><select id="ratingSelect"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div class="form-group"><label>Comment</label><textarea id="ratingComment" rows="3" placeholder="Optional comment"></textarea></div><button id="submitRatingBtn" class="btn-primary full-width">Submit Rating</button></div></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

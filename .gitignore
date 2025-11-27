@@ -1,0 +1,72 @@
+# Ignore uploaded files (user content)
+assets/portfolio/*
+assets/avatars/*
+assets/resources/*
+
+# Keep directory structure but ignore contents
+!assets/portfolio/.gitkeep
+!assets/avatars/.gitkeep
+!assets/resources/.gitkeep
+
+# Ignore static assets if you want to exclude them (optional)
+# assets/*.jpg
+# assets/*.png
+
+# Ignore database configuration if it contains sensitive info
+# php/config.php
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Ignore logs
+*.log
+error_log
+access_log
+
+# Ignore temporary files
+*.tmp
+*.temp
+*.swp
+*.bak
+*~
+
+# Ignore OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Ignore package manager directories
+node_modules/
+vendor/
+
+# Ignore environment files (if you create them later)
+.env
+.env.local
+.env.production
+
+# Ignore backup files
+*.sql.backup
+*.sql.gz
+backup/
+
+# Windows thumbnail cache
+Thumbs.db
+
+# Mac folder attributes
+.DS_Store
+
+# PHP
+composer.phar
+composer.lock
