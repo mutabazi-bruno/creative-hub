@@ -1019,6 +1019,7 @@ SOFTWARE.
 
 - **Email**: b.mutabazi@alustudent.com
 - **Website**: https://mutabazi.wuaze.com
+- **Github**:https://github.com/mutabazi-bruno/creative-hub
 - **GitHub Issues**: Report bugs and request features
 - **Community Forum**: [Coming Soonn]
 
